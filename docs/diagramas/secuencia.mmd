@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant Main
+    participant PC as PagoControlador
+    participant RC as ReservacionDAOJdbc
+    participant PD as PagoDAOJdbc
+    participant X as ConexionBD
+    participant DB as H2 (BD)
+    participant PV as VistaPagos
+
+    Main->>PC: registrarPago("RES-002", fecha, 2500.0, "TRANSFERENCIA", "TRF-201")
+    PC->>RC: buscarPorIdentificador("RES-002")
+    RC->>X: obtener()
+    X->>DB: SELECT ... JOIN editorial JOIN stand
+    DB-->>RC: Reservacion
+    PC->>PC: valida fecha <= limite y monto <= pendiente
+    PC->>PD: siguienteId()
+    PC->>PD: registrar(pago)
+    PD->>X: obtener()
+    X->>DB: INSERT INTO pago ...
+    PC->>RC: actualizarMontoPagado("RES-002", nuevoPagado)
+    RC->>DB: UPDATE reservacion SET monto_pagado = ?
+    PC->>PV: mostrarPagoRegistrado(...)
+    PV-->>Main: imprime confirmación en consola

@@ -1,0 +1,4 @@
+Coloca aquí el archivo JAR del driver JDBC de H2 (por ejemplo, h2-2.2.224.jar) antes de compilar y ejecutar.
+
+Descarga oficial de H2 Database Engine:
+https://h2database.com/
